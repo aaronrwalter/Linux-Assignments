@@ -1,0 +1,944 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Linux Assignments</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Source Sans 3", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background-color: #0f2a4a;
+            padding: 28px 20px;
+            text-align: center;
+            border-bottom: 5px solid #d4af37;
+            border-image: linear-gradient(135deg, #a67c1e 0%, #f7e08c 35%, #d4af37 55%, #fff1b8 75%, #b8891f 100%) 1;
+            background: linear-gradient(135deg, #0b1f38, #16365c);
+            color: #ffffff;
+        }
+
+        header h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #f3dc8b;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .sidebar {
+            width: 220px;
+            background-color: #0f2a4a;
+            border: 1px solid #0f2a4a;
+            padding: 15px;
+            height: fit-content;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(15, 42, 74, 0.15);
+        }
+
+        .sidebar h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .sidebar label {
+            display: block;
+            padding: 10px;
+            margin-bottom: 6px;
+            background-color: #1b3a5f;
+            border: 1px solid #274b73;
+            cursor: pointer;
+            color: #e2e8f0;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .sidebar label:hover {
+            background-color: #2a5180;
+        }
+
+        .assignment {
+            display: none;
+            flex: 1;
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            padding: 24px;
+            border-top: 4px solid #d4af37;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(15, 42, 74, 0.08);
+            min-width: 0;
+        }
+
+        .assignment h2 {
+            color: #0f2a4a;
+            margin-bottom: 15px;
+            font-size: 23px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .assignment h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #8a6914;
+        }
+
+        .assignment p {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .assignment li {
+            margin: 10px 0 10px 25px;
+            line-height: 1.4;
+        }
+
+        pre {
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            margin: 10px 0 18px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            border-left: 4px solid #d4af37;
+            border-radius: 6px;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+            font-size: 14px;
+        }
+
+        .note {
+            background-color: #fdf8e7;
+            border: 1px solid #e6cf85;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .output {
+            background-color: #1e1e1e;
+            color: #e8e8e8;
+            border-color: #1e1e1e;
+        }
+
+        /* Assignment navigation */
+
+        #ass1:checked ~ .container .ass1,
+        #ass2:checked ~ .container .ass2,
+        #ass3:checked ~ .container .ass3,
+        #ass4:checked ~ .container .ass4,
+        #ass5:checked ~ .container .ass5,
+        #ass6:checked ~ .container .ass6,
+        #ass7:checked ~ .container .ass7,
+        #ass8:checked ~ .container .ass8,
+        #ass9:checked ~ .container .ass9,
+        #ass10:checked ~ .container .ass10,
+        #ass11:checked ~ .container .ass11,
+        #ass12:checked ~ .container .ass12,
+        #ass13:checked ~ .container .ass13,
+        #ass14:checked ~ .container .ass14 {
+            display: block;
+        }
+
+        #ass1:checked ~ .container label[for="ass1"],
+        #ass2:checked ~ .container label[for="ass2"],
+        #ass3:checked ~ .container label[for="ass3"],
+        #ass4:checked ~ .container label[for="ass4"],
+        #ass5:checked ~ .container label[for="ass5"],
+        #ass6:checked ~ .container label[for="ass6"],
+        #ass7:checked ~ .container label[for="ass7"],
+        #ass8:checked ~ .container label[for="ass8"],
+        #ass9:checked ~ .container label[for="ass9"],
+        #ass10:checked ~ .container label[for="ass10"],
+        #ass11:checked ~ .container label[for="ass11"],
+        #ass12:checked ~ .container label[for="ass12"],
+        #ass13:checked ~ .container label[for="ass13"],
+        #ass14:checked ~ .container label[for="ass14"] {
+            background: linear-gradient(135deg, #a67c1e 0%, #f7e08c 35%, #d4af37 55%, #fff1b8 75%, #b8891f 100%);
+            border-color: #d4af37;
+            color: #0f2a4a;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #0f2a4a;
+            border-top: 5px solid #d4af37;
+            border-image: linear-gradient(135deg, #a67c1e 0%, #f7e08c 35%, #d4af37 55%, #fff1b8 75%, #b8891f 100%) 1;
+            margin-top: 20px;
+            color: #cbd5e1;
+        }
+
+        @media screen and (max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Linux Assignments</h1>
+    <p>Operating System Practical Work</p>
+</header>
+
+<input type="radio" name="assignment" id="ass1" checked>
+<input type="radio" name="assignment" id="ass2">
+<input type="radio" name="assignment" id="ass3">
+<input type="radio" name="assignment" id="ass4">
+<input type="radio" name="assignment" id="ass5">
+<input type="radio" name="assignment" id="ass6">
+<input type="radio" name="assignment" id="ass7">
+<input type="radio" name="assignment" id="ass8">
+<input type="radio" name="assignment" id="ass9">
+<input type="radio" name="assignment" id="ass10">
+<input type="radio" name="assignment" id="ass11">
+<input type="radio" name="assignment" id="ass12">
+<input type="radio" name="assignment" id="ass13">
+<input type="radio" name="assignment" id="ass14">
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>Assignments</h2>
+
+        <label for="ass1">Assignment 1</label>
+        <label for="ass2">Assignment 2</label>
+        <label for="ass3">Assignment 3</label>
+        <label for="ass4">Assignment 4</label>
+        <label for="ass5">Assignment 5</label>
+        <label for="ass6">Assignment 6</label>
+        <label for="ass7">Assignment 7</label>
+        <label for="ass8">Assignment 8</label>
+        <label for="ass9">Assignment 9</label>
+        <label for="ass10">Assignment 10</label>
+        <label for="ass11">Assignment 11</label>
+        <label for="ass12">Assignment 12</label>
+        <label for="ass13">Assignment 13</label>
+        <label for="ass14">Assignment 14</label>
+    </div>
+
+    <!-- Assignment 1 -->
+
+    <div class="assignment ass1">
+        <h2>Assignment 1 - Basic Linux Commands</h2>
+        <p><b>Aim:</b> To study and perform basic Linux commands.</p>
+
+        <h3>Questions and Commands</h3>
+
+        <ol>
+            <li>Display the present working directory.
+                <pre><code>pwd</code></pre>
+            </li>
+
+            <li>Create a directory named adir.
+                <pre><code>mkdir adir</code></pre>
+            </li>
+
+            <li>List the files and directories.
+                <pre><code>ls</code></pre>
+            </li>
+
+            <li>Change directory to adir.
+                <pre><code>cd adir</code></pre>
+            </li>
+
+            <li>Display the current directory.
+                <pre><code>pwd</code></pre>
+            </li>
+
+            <li>Create a file named testfile.txt and enter your name and address.
+                <pre><code>touch testfile.txt
+cat > testfile.txt</code></pre>
+            </li>
+
+            <li>List all files.
+                <pre><code>ls</code></pre>
+            </li>
+
+            <li>Display the contents of testfile.txt.
+                <pre><code>cat testfile.txt</code></pre>
+            </li>
+
+            <li>Copy testfile.txt into secondfile.txt.
+                <pre><code>cp testfile.txt secondfile.txt</code></pre>
+            </li>
+
+            <li>List all files.
+                <pre><code>ls</code></pre>
+            </li>
+
+            <li>Display contents of both files.
+                <pre><code>cat testfile.txt secondfile.txt</code></pre>
+            </li>
+
+            <li>Remove testfile.txt.
+                <pre><code>rm testfile.txt</code></pre>
+            </li>
+
+            <li>List files again.
+                <pre><code>ls</code></pre>
+            </li>
+
+            <li>Clear the terminal screen.
+                <pre><code>clear</code></pre>
+            </li>
+
+            <li>Rename secondfile.txt to thefile.txt.
+                <pre><code>mv secondfile.txt thefile.txt</code></pre>
+            </li>
+
+            <li>Create a directory Decole and copy thefile.txt into it.
+                <pre><code>mkdir Decole
+cp thefile.txt Decole/</code></pre>
+            </li>
+
+            <li>Remove thefile.txt.
+                <pre><code>rm thefile.txt</code></pre>
+            </li>
+
+            <li>List the files.
+                <pre><code>ls</code></pre>
+            </li>
+
+            <li>Go to the parent directory and remove adir.
+                <pre><code>cd ..
+rm -r adir</code></pre>
+            </li>
+
+            <li>List the files.
+                <pre><code>ls</code></pre>
+            </li>
+
+            <li>Create a hidden file.
+                <pre><code>touch .hiddenfile1</code></pre>
+            </li>
+
+            <li>Create a hidden directory.
+                <pre><code>mkdir .hiddenfolder</code></pre>
+            </li>
+
+            <li>Display hidden files and directories.
+                <pre><code>ls -a</code></pre>
+            </li>
+        </ol>
+
+        
+    </div>
+
+    <!-- Assignment 2 -->
+
+    <div class="assignment ass2">
+        <h2>Assignment 2 - Linux Commands</h2>
+        <p><b>Aim:</b> To perform different Linux commands related to files and directories.</p>
+
+        <ol>
+            <li>Create a file named City.
+                <pre><code>cat > City</code></pre>
+            </li>
+
+            <li>Enter some city names in the file and press Ctrl + D.</li>
+
+            <li>Display the contents of the file.
+                <pre><code>cat City</code></pre>
+            </li>
+
+            <li>Sort the city names.
+                <pre><code>sort City</code></pre>
+            </li>
+
+            <li>Display the number of lines, words and characters.
+                <pre><code>wc City</code></pre>
+            </li>
+
+            <li>Display the number of lines only.
+                <pre><code>wc -l City</code></pre>
+            </li>
+
+            <li>Search for a word in the file.
+                <pre><code>grep "Jaipur" City</code></pre>
+            </li>
+
+            <li>Display the first five lines.
+                <pre><code>head -5 City</code></pre>
+            </li>
+
+            <li>Display the last five lines.
+                <pre><code>tail -5 City</code></pre>
+            </li>
+
+            <li>Display the calendar.
+                <pre><code>cal</code></pre>
+            </li>
+
+            <li>Display the current date.
+                <pre><code>date</code></pre>
+            </li>
+
+            <li>Create an alias for the ls command.
+                <pre><code>alias l='ls -l'</code></pre>
+            </li>
+
+            <li>Use the alias.
+                <pre><code>l</code></pre>
+            </li>
+
+            <li>Compress the City file.
+                <pre><code>gzip City</code></pre>
+            </li>
+
+            <li>Extract the compressed file.
+                <pre><code>gunzip City.gz</code></pre>
+            </li>
+
+            <li>Perform a mathematical expression.
+                <pre><code>expr 10 + 20
+expr 10 \* 5</code></pre>
+            </li>
+
+            <li>Find the factors of a number.
+                <pre><code>factor 24</code></pre>
+            </li>
+        </ol>
+
+       
+    </div>
+
+  
+
+    <div class="assignment ass3">
+        <h2>Assignment 3 - Sum of Digits</h2>
+        <p><b>Question:</b> Write a shell script to find the sum of digits of a number.</p>
+
+        
+
+        <h3>Program</h3>
+        <pre><code>vim assi3.sh
+
+echo "Enter a number:"
+read n
+
+sum=0
+
+while [ $n -gt 0 ]
+do
+    r=$((n % 10))
+    sum=$((sum + r))
+    n=$((n / 10))
+done
+
+echo "Sum of digits = $sum"</code></pre>
+
+        <h3>Run the program</h3>
+        <pre><code>./assi3.sh</code></pre>
+
+        <h3>Output</h3>
+        <pre class="output"><code>$ ./assi3.sh
+Enter a number:
+1234
+Sum of digits = 10</code></pre>
+    </div>
+
+   
+
+    <div class="assignment ass4">
+        <h2>Assignment 4 - Percentage</h2>
+        <p><b>Question:</b> Write a shell script to calculate the percentage of five subjects.</p>
+
+      
+
+        <h3>Program</h3>
+        <pre><code>vim assi4.sh
+
+echo "Enter marks of five subjects:"
+read a b c d e
+
+total=$((a+b+c+d+e))
+percentage=$((total/5))
+
+echo "Total marks = $total"
+echo "Percentage = $percentage%"</code></pre>
+
+        <h3>Run the program</h3>
+        <pre><code>./assi4.sh</code></pre>
+
+        <h3>Output</h3>
+        <pre class="output"><code>$ ./assi4.sh
+Enter marks of five subjects:
+78 85 90 66 81
+Total marks = 400
+Percentage = 80%</code></pre>
+    </div>
+
+    
+
+    <div class="assignment ass5">
+        <h2>Assignment 5 - Largest of Two Numbers</h2>
+        <p><b>Question:</b> Write a shell script to find the largest of two numbers.</p>
+
+        
+
+        <h3>Program</h3>
+        <pre><code>vim assi5.sh
+
+echo "Enter first number:"
+read a
+
+echo "Enter second number:"
+read b
+
+if [ $a -gt $b ]
+then
+    echo "$a is largest"
+else
+    echo "$b is largest"
+fi</code></pre>
+
+        <h3>Run the program</h3>
+        <pre><code>./assi5.sh</code></pre>
+
+        <h3>Output</h3>
+        <pre class="output"><code>$ ./assi5.sh
+Enter first number:
+25
+Enter second number:
+40
+40 is largest</code></pre>
+    </div>
+
+    
+
+    <div class="assignment ass6">
+        <h2>Assignment 6 - Eldest and Youngest</h2>
+        <p><b>Question:</b> Write a shell script to find the eldest and youngest age among three persons.</p>
+
+        
+
+        <h3>Program</h3>
+        <pre><code>vim assi6.sh
+
+echo "Enter three ages:"
+read a b c
+
+largest=$a
+smallest=$a
+
+if [ $b -gt $largest ]; then
+    largest=$b
+fi
+
+if [ $c -gt $largest ]; then
+    largest=$c
+fi
+
+if [ $b -lt $smallest ]; then
+    smallest=$b
+fi
+
+if [ $c -lt $smallest ]; then
+    smallest=$c
+fi
+
+echo "Eldest age = $largest"
+echo "Youngest age = $smallest"
+echo "Difference = $((largest-smallest))"</code></pre>
+
+        <h3>Run the program</h3>
+        <pre><code>./assi6.sh</code></pre>
+
+        <h3>Output</h3>
+        <pre class="output"><code>$ ./assi6.sh
+Enter three ages:
+45 18 62
+Eldest age = 62
+Youngest age = 18
+Difference = 44</code></pre>
+    </div>
+
+    <!-- Assignment 7 -->
+
+    <div class="assignment ass7">
+        <h2>Assignment 7 - Calculator Using Case</h2>
+        <p><b>Question:</b> Write a shell script to perform arithmetic operations using case statement.</p>
+
+       
+
+        <h3>Program</h3>
+        <pre><code>vim assi7.sh
+
+echo "Enter two numbers:"
+read a b
+
+echo "Choose operation:"
+echo "1. Addition"
+echo "2. Subtraction"
+echo "3. Multiplication"
+echo "4. Division"
+
+read ch
+
+case $ch in
+1)
+    echo "Result = $((a+b))"
+    ;;
+2)
+    echo "Result = $((a-b))"
+    ;;
+3)
+    echo "Result = $((a*b))"
+    ;;
+4)
+    if [ $b -ne 0 ]; then
+        echo "Result = $((a/b))"
+    else
+        echo "Division by zero is not possible"
+    fi
+    ;;
+*)
+    echo "Invalid choice"
+    ;;
+esac</code></pre>
+
+        <h3>Run the program</h3>
+        <pre><code>./assi7.sh</code></pre>
+
+        <h3>Output</h3>
+        <pre class="output"><code>$ ./assi7.sh
+Enter two numbers:
+20 5
+Choose operation:
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+3
+Result = 100</code></pre>
+    </div>
+
+    
+
+    <div class="assignment ass8">
+        <h2>Assignment 8 - Factorial</h2>
+        <p><b>Question:</b> Write a shell script to find the factorial of a number.</p>
+
+       
+
+        <h3>Program</h3>
+        <pre><code>vim assi8.sh
+
+echo "Enter a number:"
+read n
+
+fact=1
+
+for ((i=1; i<=n; i++))
+do
+    fact=$((fact*i))
+done
+
+echo "Factorial = $fact"</code></pre>
+
+        <h3>Run the program</h3>
+        <pre><code>./assi8.sh</code></pre>
+
+        <h3>Output</h3>
+        <pre class="output"><code>$ ./assi8.sh
+Enter a number:
+5
+Factorial = 120</code></pre>
+    </div>
+
+
+    <div class="assignment ass9">
+        <h2>Assignment 9 - Reverse a Number</h2>
+        <p><b>Question:</b> Write a shell script to reverse a given number.</p>
+
+       
+
+        <h3>Program</h3>
+        <pre><code>vim assi9.sh
+
+echo "Enter a number:"
+read n
+
+rev=0
+
+while [ $n -gt 0 ]
+do
+    r=$((n%10))
+    rev=$((rev*10+r))
+    n=$((n/10))
+done
+
+echo "Reverse number = $rev"</code></pre>
+
+        <h3>Run the program</h3>
+        <pre><code>./assi9.sh</code></pre>
+
+        <h3>Output</h3>
+        <pre class="output"><code>$ ./assi9.sh
+Enter a number:
+12345
+Reverse number = 54321</code></pre>
+    </div>
+
+   
+
+    <div class="assignment ass10">
+        <h2>Assignment 10 - Sort Ten Numbers</h2>
+        <p><b>Question:</b> Write a shell script to sort ten numbers in ascending order.</p>
+
+       
+
+        <h3>Program</h3>
+        <pre><code>vim assi10.sh
+
+echo "Enter 10 numbers:"
+
+for ((i=0; i<10; i++))
+do
+    read arr[$i]
+done
+
+for ((i=0; i<10; i++))
+do
+    for ((j=i+1; j<10; j++))
+    do
+        if [ ${arr[i]} -gt ${arr[j]} ]
+        then
+            temp=${arr[i]}
+            arr[i]=${arr[j]}
+            arr[j]=$temp
+        fi
+    done
+done
+
+echo "Numbers in ascending order:"
+echo "${arr[@]}"</code></pre>
+
+        <h3>Run the program</h3>
+        <pre><code>./assi10.sh</code></pre>
+
+        <h3>Output</h3>
+        <pre class="output"><code>$ ./assi10.sh
+Enter 10 numbers:
+45
+12
+78
+3
+90
+27
+8
+61
+34
+19
+Numbers in ascending order:
+3 8 12 19 27 34 45 61 78 90</code></pre>
+    </div>
+
+    
+
+    <div class="assignment ass11">
+        <h2>Assignment 11 - Count Prime Numbers</h2>
+        <p><b>Question:</b> Write a shell script to count prime numbers among ten entered numbers.</p>
+
+       
+        <h3>Program</h3>
+        <pre><code>vim assi11.sh
+
+count=0
+
+echo "Enter 10 numbers:"
+
+for ((i=1; i<=10; i++))
+do
+    read n
+    prime=1
+
+    if [ $n -lt 2 ]; then
+        prime=0
+    else
+        for ((j=2; j*j<=n; j++))
+        do
+            if [ $((n%j)) -eq 0 ]; then
+                prime=0
+                break
+            fi
+        done
+    fi
+
+    if [ $prime -eq 1 ]; then
+        count=$((count+1))
+    fi
+done
+
+echo "Total prime numbers = $count"</code></pre>
+
+        <h3>Run the program</h3>
+        <pre><code>./assi11.sh</code></pre>
+
+        <h3>Output</h3>
+        <pre class="output"><code>$ ./assi11.sh
+Enter 10 numbers:
+2
+4
+7
+9
+11
+15
+17
+20
+23
+1
+Total prime numbers = 5</code></pre>
+    </div>
+
+    
+
+    <div class="assignment ass12">
+        <h2>Assignment 12 - Concatenate Strings</h2>
+        <p><b>Question:</b> Write a shell script to concatenate two strings.</p>
+
+       
+        <pre><code>vim assi12.sh
+
+echo "Enter first string:"
+read a
+
+echo "Enter second string:"
+read b
+
+c="$a $b"
+
+echo "Concatenated string = $c"</code></pre>
+
+        <h3>Run the program</h3>
+        <pre><code>./assi12.sh</code></pre>
+
+        <h3>Output</h3>
+        <pre class="output"><code>$ ./assi12.sh
+Enter first string:
+Aaron
+Enter second string:
+R. Walter
+Concatenated string = Aaron R. Walter</code></pre>
+    </div>
+
+    
+
+    <div class="assignment ass13">
+        <h2>Assignment 13 - Uppercase and Lowercase</h2>
+        <p><b>Question:</b> Write a shell script to convert a string into uppercase and lowercase.</p>
+
+       
+
+        <h3>Program</h3>
+        <pre><code>vim assi13.sh
+
+echo "Enter a string:"
+read str
+
+echo "Uppercase = ${str^^}"
+echo "Lowercase = ${str,,}"</code></pre>
+
+        <h3>Run the program</h3>
+        <pre><code>./assi13.sh</code></pre>
+
+        <h3>Output</h3>
+        <pre class="output"><code>$ ./assi13.sh
+Enter a string:
+Aaron
+Uppercase = AARON
+Lowercase = aaron</code></pre>
+    </div>
+
+    
+
+    <div class="assignment ass14">
+        <h2>Assignment 14 - Armstrong Number</h2>
+        <p><b>Question:</b> Write a shell script to check whether a number is an Armstrong number or not.</p>
+
+        
+
+        <h3>Program</h3>
+        <pre><code>vim assi14.sh
+
+echo "Enter a number:"
+read n
+
+temp=$n
+sum=0
+
+while [ $temp -gt 0 ]
+do
+    r=$((temp%10))
+    sum=$((sum+r*r*r))
+    temp=$((temp/10))
+done
+
+if [ $sum -eq $n ]
+then
+    echo "$n is an Armstrong number"
+else
+    echo "$n is not an Armstrong number"
+fi</code></pre>
+
+        <h3>Run the program</h3>
+        <pre><code>./assi14.sh</code></pre>
+
+        <h3>Output</h3>
+        <pre class="output"><code>$ ./assi14.sh
+Enter a number:
+153
+153 is an Armstrong number
+
+$ ./assi14.sh
+Enter a number:
+123
+123 is not an Armstrong number</code></pre>
+    </div>
+
+</div>
+
+<footer>
+    <p>Linux Practical Assignments | Student Project</p>
+</footer>
+
+</body>
+</html>
